@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "${mod_id}",
+  "version": "${mod_version}",
+  "name": "${mod_name}",
+  "description": "GT New Horizons' additions to Inventory Bogo Sorter: inventory sorting with its item-moving shortcuts, drop-off into nearby containers, pinned slots and a usage ticker. Not affiliated with the GTNH team.",
+  "authors": ["${mod_authors}"],
+  "license": "${mod_license}",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["gtnhqol.bogosorter.fabric.FabricEntry"],
+    "client": ["gtnhqol.bogosorter.fabric.FabricClient"],
+    "jei_mod_plugin": ["gtnhqol.bogosorter.jei.BogoJeiPlugin"]
+  },
+  "mixins": [
+    "bogosorter.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=${fabric_loader_version}",
+    "minecraft": "${minecraft_version}",
+    "java": ">=${java_version}",
+    "fabric-api": "*"
+  },
+  "suggests": {
+    "notenoughitems": "*"
+  }
+}

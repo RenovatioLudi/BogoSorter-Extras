@@ -1,0 +1,29 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "gtnhqol.bogosorter.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [
+    "LivingEntityMixin",
+    "PlayerMixin",
+    "ServerPlayerGameModeMixin"
+  ],
+  "client": [
+    "ContainerScreenAccessor",
+    "ContainerScreenMixin",
+    "ControllingRowMixin",
+    "ControlsRowMixin",
+    "CreativeSlotAccessor",
+    "DecorationsMixin",
+    "HotbarMixin",
+    "KeyboardHandlerMixin",
+    "LevelRendererMixin",
+    "LoadingOverlayMixin",
+    "MouseHandlerMixin",
+    "RecipeBookAccessor",
+    "SpriteContentsAccessor"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
