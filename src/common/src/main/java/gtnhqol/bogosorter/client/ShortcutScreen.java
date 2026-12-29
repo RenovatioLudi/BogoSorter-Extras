@@ -80,12 +80,17 @@ public final class ShortcutScreen extends Screen {
         return width / 2 - 124;
     }
 
+    /** The top of a row. Like 1.7.10's list, a list shorter than its space (30 down to 62 off the bottom) is centred. */
+    private int rowY(int row) {
+        return 34 + Math.max(0, (height - 96 - 20 * count) / 2) + 20 * row;
+    }
+
     @Override
     protected void init() {
         if (pin == null) pin = pinNames();
         for (int i = 0; i < count; i++) {
             int row = i;
-            int y = 34 + 20 * i;
+            int y = rowY(i);
             edit[i] = addRenderableWidget(Button.builder(Component.empty(), button -> press(row))
                     .bounds(rowX() + 180, y, 50, 20).build());
             reset[i] = addRenderableWidget(Button.builder(Component.translatable("controls.reset"), button -> {
@@ -283,7 +288,7 @@ public final class ShortcutScreen extends Screen {
         for (int i = 0; i < count; i++) widest = Math.max(widest, font.width(name(i)));
         text(g, title.getString(), width / 2 - font.width(title) / 2, 8, true);
         for (int i = 0; i < count; i++) {
-            int y = 34 + 20 * i + 4;
+            int y = rowY(i) + 4;
             text(g, name(i).getString(), rowX() + 70 - widest, y, false);
             String keys = ShortcutKeys.display(names(i));
             text(g, keys, width / 2 - font.width(keys) / 2, y, false);

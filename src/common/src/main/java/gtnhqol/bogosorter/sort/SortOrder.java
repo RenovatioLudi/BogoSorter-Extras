@@ -79,7 +79,7 @@ public final class SortOrder {
                 if (result != 0) return entry.inverted() ? -result : result;
             }
             int result = Integer.compare(Stacks.registryNumber(a.stack), Stacks.registryNumber(b.stack));
-            return result != 0 ? result : Integer.compare(a.stack.getDamageValue(), b.stack.getDamageValue());
+            return result != 0 ? result : Integer.compare(Stacks.meta(a.stack), Stacks.meta(b.stack));
         };
     }
 
@@ -89,7 +89,7 @@ public final class SortOrder {
         return switch (rule) {
             case MOD -> Stacks.namespace(x).compareTo(Stacks.namespace(y));
             case ID -> Stacks.path(x).compareTo(Stacks.path(y));
-            case META -> Integer.compare(x.getDamageValue(), y.getDamageValue());
+            case META -> Integer.compare(Stacks.meta(x), Stacks.meta(y));
             case REGISTRY_ORDER -> Integer.compare(Stacks.registryNumber(x), Stacks.registryNumber(y));
             case DISPLAY_NAME -> name(a).compareTo(name(b));
             case NBT_SIZE -> withData(x, y, SortOrder::size);

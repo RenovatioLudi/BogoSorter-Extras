@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- enchanted items and books now sort in GTNH's order (1.7.10's enchantment numbers). From 1.21 they were ordered by the
+  enchantment's name
+- potions now sort in GTNH's order: water, awkward, thick, mundane, then each effect, the upgraded ones after all the
+  plain ones and the extended ones last. They were ordered by name
+- the shortcut screen's rows are centred like GTNH's instead of starting at the top
 ## 0.1.1
 
 - move single on a cartography table's result now gives the scaled or locked map. It used to give the map as it was and
