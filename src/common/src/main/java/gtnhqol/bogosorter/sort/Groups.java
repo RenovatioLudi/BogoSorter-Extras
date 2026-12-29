@@ -81,6 +81,8 @@ public final class Groups {
             Map.entry("com.hbm.inventory.container.ContainerCrateTemplate", LAID_OUT),
             Map.entry("com.hbm.inventory.container.ContainerSafe", LAID_OUT),
             Map.entry("com.hbm.inventory.container.MenuCrate", LAID_OUT),
+            // NEXT 1.0.4 renamed MenuCrate
+            Map.entry("com.hbm.inventory.container.CrateMenu", LAID_OUT),
             // EnderStorage's ender chest and pouch
             Map.entry("codechicken.enderstorage.container.ContainerEnderItemStorage", LAID_OUT),
             // AE2's Sky Stone Chest

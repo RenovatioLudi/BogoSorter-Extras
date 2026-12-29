@@ -117,7 +117,9 @@ public final class SortButton extends AbstractWidget {
      * drawn once more after them. The pose there is at the window's corner.
      */
     public static void paintOverLabels(AbstractContainerScreen<?> screen, GuiGraphicsExtractor g) {
-        if (!screen.getClass().getName().equals("com.hbm.client.gui.ScreenCrate")) return;
+        String name = screen.getClass().getName();
+        // ScreenCrate up to NEXT 1.0.3, CrateScreen since
+        if (!name.equals("com.hbm.client.gui.ScreenCrate") && !name.equals("com.hbm.client.gui.CrateScreen")) return;
         ContainerScreenAccessor window = (ContainerScreenAccessor) screen;
         g.pose().pushMatrix();
         g.pose().translate(-window.bogosorter$leftPos(), -window.bogosorter$topPos());

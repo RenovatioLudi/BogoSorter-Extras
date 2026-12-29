@@ -36,6 +36,7 @@ public final class Sorting {
         Groups.Group group = Groups.containing(menu, player, hovered);
         if (group == null) return;
         List<Slot> slots = sortable(player, group);
+        if (player.containerMenu != menu) return; // trying a click on a held stack closed the screen
         if (aprilFools() && player.getRandom().nextFloat() < 0.01f) {
             shuffle(slots);
             player.sendSystemMessage(Component.literal("Get Bogo'd!"));

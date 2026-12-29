@@ -61,17 +61,17 @@ final class Held {
         ItemStack carried = menu.getCarried();
         menu.setCarried(ItemStack.EMPTY);
         Clicks.click(player, menu, slot, 0);
-        if (player.containerMenu != menu) { // the click closed the screen, which gave back what it had lifted
-            if (!carried.isEmpty()) Sorting.give(player, carried);
-            return false;
-        }
+        // A click that closed the screen leaves on its cursor only what the closing did not give back to the player
         boolean lifted = !menu.getCarried().isEmpty();
-        menu.setCarried(carried);
+        boolean closed = player.containerMenu != menu;
+        menu.setCarried(closed ? ItemStack.EMPTY : carried);
         if (lifted) {
             stack.setCount(count);
             slot.set(stack);
         }
-        return lifted;
+        // After the slot has its stack back, so that the saved cursor cannot land in it
+        if (closed && !carried.isEmpty()) Sorting.give(player, carried);
+        return lifted && !closed;
     }
 
     /** Whether the screen, or what its slots belong to, has this stack in a field of its own, or a step or two further. */

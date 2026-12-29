@@ -72,19 +72,19 @@ final class Shortcuts {
             }
         }
         targets = withoutPinned(player, targets);
+        if (player.containerMenu != menu) return; // trying a click on a held stack closed the screen
         // Looked at first: taking out and putting back would restart a furnace and count a trade as made
         if (!fits(targets, source.getItem().copyWithCount(1), emptyOnly)) return;
         int ask = whole ? source.getItem().getCount() : 1;
         ItemStack taken = source.remove(ask);
         if (taken.isEmpty()) return;
+        // Taken before it is moved: a cartography table only then scales or locks its map
+        source.onTake(player, taken);
         ItemStack one = taken.copyWithCount(1);
         if (emptyOnly) insert(targets, one, true);
         else insertAll(targets, one);
-        if (!one.isEmpty()) {
-            rollback(player, source, taken);
-            return;
-        }
-        source.onTake(player, taken);
+        // The finished item may no longer stack with what was there
+        if (!one.isEmpty()) Sorting.give(player, one);
         if (taken.getCount() > 1) {
             ItemStack rest = taken.copyWithCount(taken.getCount() - 1);
             if (whole) menu.setCarried(rest);
@@ -106,6 +106,7 @@ final class Shortcuts {
         targets = withoutPinned(player, targets);
         int pins = Pins.get(player);
         for (Slot slot : from.slots()) {
+            if (player.containerMenu != menu) return; // trying a click on a held stack closed the screen
             if (slot != source && Pins.isSet(pins, Pins.index(player, slot))) continue;
             if (!slot.hasItem() || Groups.result(slot) || !slot.mayPickup(player)) continue;
             if (Held.is(player, slot.getItem())) continue;
@@ -114,13 +115,14 @@ final class Shortcuts {
             if (!fits(targets, stack.copyWithCount(1), false)) continue;
             ItemStack taken = slot.remove(stack.getCount());
             if (taken.isEmpty()) continue;
+            slot.setChanged(); // as after a click: not every container marks itself when it gives up a stack
             ItemStack rest = taken.copy();
             insertAll(targets, rest);
             if (!rest.isEmpty()) rollback(player, slot, rest);
         }
     }
 
-    /** Returns an unmoved stack to its source slot, or to the player if the slot refuses it. */
+    /** Returns what did not fit to its source slot, or to the player if something else is there now. */
     private static void rollback(ServerPlayer player, Slot slot, ItemStack stack) {
         if (!slot.hasItem()) {
             slot.set(stack);
@@ -143,6 +145,7 @@ final class Shortcuts {
         if (from == null) return;
         int pins = Pins.get(player);
         for (Slot slot : from.slots()) {
+            if (player.containerMenu != menu) return; // trying a click on a held stack closed the screen
             if (slot != source && Pins.isSet(pins, Pins.index(player, slot))) continue;
             if (!slot.hasItem() || Groups.result(slot) || !slot.mayPickup(player)) continue;
             if (Held.is(player, slot.getItem())) continue;

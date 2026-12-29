@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.1
+
+- move single on a cartography table's result now gives the scaled or locked map. It used to give the map as it was and
+  still use up the paper or glass pane
+- fixed the crates and safe of Nuclear Tech Mod NEXT 1.0.4 and newer having no sort buttons and not sorting
+- fixed a way to lose an item on another mod's screen that closes itself while the mod checks whether a stack may move
+
 ## 0.1.0
 
 First version, ported from GTNewHorizons/InventoryBogoSorter `1.3.55-GTNH`:
