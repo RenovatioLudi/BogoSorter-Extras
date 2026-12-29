@@ -33,7 +33,7 @@ version GTNH 2.9.0 ships. Not affiliated with the GTNH team.
   changes, with the total you carry. A bow can also show the arrows it would shoot. The GTNH 2.9.0 pack ships the ticker
   turned off, so it is off here too.
 
-ME amounts in tooltips and the AE2 search key are in the separate AE2 Extras add-on.
+ME amounts in tooltips and the AE2 search key are in AE2 QoL, a separate mod.
 
 ## Install
 
