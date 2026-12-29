@@ -1,5 +1,7 @@
 # BogoSorter Extras
 
+[![CurseForge downloads](https://cf.way2muchnoise.eu/1908897.svg)](https://www.curseforge.com/minecraft/mc-mods/bogosorter-extras)
+
 GT New Horizons' version of Inventory Bogo Sorter, for Minecraft 1.20.1 (Forge, Fabric) and 1.21.1, 26.1.2, 26.2, 26.3
 and 26.4 (NeoForge, Fabric). It is a port of
 [GTNewHorizons/InventoryBogoSorter](https://github.com/GTNewHorizons/InventoryBogoSorter) at tag `1.3.55-GTNH`, the
