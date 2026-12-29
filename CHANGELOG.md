@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.2
 
 - enchanted items and books now sort in GTNH's order (1.7.10's enchantment numbers). From 1.21 they were ordered by the
   enchantment's name
