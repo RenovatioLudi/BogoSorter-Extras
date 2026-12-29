@@ -13,7 +13,7 @@ import net.minecraft.world.inventory.Slot;
 
 /**
  * The pinned slots as the client draws them (GTNH client/PinnedSlotClient): the outline under the item, the icon over
- * the item but under its count.
+ * the item but under its count, both at the textures' own brightness.
  */
 public final class PinSlots {
 
@@ -24,12 +24,6 @@ public final class PinSlots {
     private static Slot drawing;
     private static int drawX;
     private static int drawY;
-
-    /**
-     * GTNH draws the outline and icon while 1.7.10's item lighting is still on, which leaves them at about 40%
-     * brightness (client/PinnedSlotClient.draw; see acceptance/ref/g2/pins2.png).
-     */
-    private static final int LIT = 0xFF676767;
 
     private PinSlots() {
     }
@@ -56,7 +50,7 @@ public final class PinSlots {
     //#endif
         drawing = null;
         if (!isPinned(slot)) return;
-        Draw.texture(g, Draw.gui("pins/" + shape() + "/" + shape() + "_outline"), x - 1, y - 1, 18, 18, 0, 0, 18, 18, 18, 18, LIT);
+        Draw.texture(g, Draw.gui("pins/" + shape() + "/" + shape() + "_outline"), x - 1, y - 1, 18, 18, 0, 0, 18, 18, 18, 18, -1);
         if (!Config.showPinnedSlotIcon) return;
         drawing = slot;
         drawX = x;
@@ -102,7 +96,7 @@ public final class PinSlots {
         g.pose().translate(0f, 0f, z);
         //#endif
         Draw.texture(g, Draw.gui("pins/" + shape() + "/" + shape() + "_" + variant), drawX + offset, drawY + offset,
-                16, 16, 0, 0, 16, 16, 16, 16, LIT);
+                16, 16, 0, 0, 16, 16, 16, 16, -1);
         //#if <=1.21.1
         g.pose().popPose();
         //#endif

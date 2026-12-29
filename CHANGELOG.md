@@ -7,6 +7,7 @@
 - potions now sort in GTNH's order: water, awkward, thick, mundane, then each effect, the upgraded ones after all the
   plain ones and the extended ones last. They were ordered by name
 - the shortcut screen's rows are centred like GTNH's instead of starting at the top
+- pinned slot marks are drawn at full brightness, as GTNH 2.9.3 draws them (1.3.57-GTNH)
 ## 0.1.1
 
 - move single on a cartography table's result now gives the scaled or locked map. It used to give the map as it was and
